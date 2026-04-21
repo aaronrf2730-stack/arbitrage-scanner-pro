@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: arbitrage-scanner-pro
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --bind 0.0.0.0:$PORT --timeout 120
+    envVars:
+      - key: TG_TOKEN
+        sync: false
+      - key: TG_CHAT_ID
+        sync: false
+    disk:
+      name: scanner-db
+      mountPath: /data
+      sizeGB: 1
